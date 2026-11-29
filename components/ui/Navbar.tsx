@@ -46,7 +46,10 @@ export default function Navbar() {
       const id = href.slice(1);
       const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
+        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth";
+        el.scrollIntoView({ behavior });
       }
       setMenuOpen(false);
     },
@@ -59,13 +62,11 @@ export default function Navbar() {
       <a
         href="#home"
         onClick={(e) => handleNavClick(e, "#home")}
-        className="text-[var(--star-white)] font-display font-bold text-lg tracking-wide hover:text-[var(--electric-blue)] transition-colors duration-300"
+        className="navbar-brand"
         style={{ fontFamily: "var(--font-display)" }}
         aria-label="Go to top"
       >
-        <span style={{ color: "var(--electric-blue)" }}>A</span>
-        {personalInfo.firstName.slice(1)}
-        <span style={{ color: "var(--electric-blue)" }}>.</span>
+        {personalInfo.name}
       </a>
 
       {/* Desktop nav links */}
@@ -118,6 +119,7 @@ export default function Navbar() {
         onClick={() => setMenuOpen((v) => !v)}
         aria-expanded={menuOpen}
         aria-label="Toggle mobile menu"
+        aria-controls="mobile-navigation"
         style={{ color: "var(--star-white)" }}
       >
         <span
@@ -155,7 +157,11 @@ export default function Navbar() {
               backdropFilter: "blur(16px)",
             }}
           >
-            <ul className="flex flex-col py-4 px-6 gap-1" role="list">
+            <ul
+              id="mobile-navigation"
+              className="flex flex-col py-4 px-6 gap-1"
+              role="list"
+            >
               {NAV_LINKS.map(({ label, href }) => (
                 <li key={href}>
                   <a
