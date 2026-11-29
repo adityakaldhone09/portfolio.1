@@ -2,7 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { GraduationCap, Zap, Code2, Heart } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 import { personalInfo, aboutMe } from "@/config/portfolio";
 
 const fadeUp = {
@@ -27,13 +27,8 @@ export default function About() {
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
         >
-          {/* Section label */}
-          <motion.p variants={fadeUp} className="section-label">
-            01. About Me
-          </motion.p>
-
           <motion.h2 variants={fadeUp} className="section-heading">
-            Who I Am
+            A little about me
           </motion.h2>
 
           {/* Two-column layout */}
@@ -76,7 +71,9 @@ export default function About() {
             {/* Right — info cards */}
             <motion.div variants={stagger} className="flex flex-col gap-4">
               {/* Education card */}
-              {aboutMe.education.map((edu) => (
+              {aboutMe.education
+                .filter((edu) => !/your university/i.test(edu.institution))
+                .map((edu) => (
                 <motion.div
                   key={edu.degree}
                   variants={fadeUp}
@@ -102,39 +99,6 @@ export default function About() {
                 </motion.div>
               ))}
 
-              {/* Quick stats */}
-              <motion.div variants={fadeUp} className="card-dark p-5">
-                <h3
-                  className="text-xs font-mono uppercase tracking-widest mb-4"
-                  style={{ color: "var(--text-muted)" }}
-                >
-                  Quick Stats
-                </h3>
-                <div className="grid grid-cols-2 gap-4">
-                  {[
-                    { icon: Code2, label: "Languages", value: "7+" },
-                    { icon: Zap, label: "Projects Built", value: "20+" },
-                    { icon: Heart, label: "Open Source PRs", value: "50+" },
-                    { icon: GraduationCap, label: "Certifications", value: "3" },
-                  ].map(({ icon: Icon, label, value }) => (
-                    <div key={label} className="flex flex-col gap-1">
-                      <div className="flex items-center gap-2">
-                        <Icon size={14} style={{ color: "var(--electric-blue)" }} />
-                        <span
-                          className="text-xl font-bold"
-                          style={{ color: "var(--star-white)", fontFamily: "var(--font-display)" }}
-                        >
-                          {value}
-                        </span>
-                      </div>
-                      <span className="text-xs" style={{ color: "var(--text-muted)" }}>
-                        {label}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-
               {/* Location / status */}
               <motion.div
                 variants={fadeUp}
@@ -144,8 +108,6 @@ export default function About() {
                   className="w-2 h-2 rounded-full flex-shrink-0"
                   style={{
                     background: "var(--cyber-cyan)",
-                    boxShadow: "0 0 8px var(--cyber-cyan)",
-                    animation: "glowPulse 2s ease-in-out infinite",
                   }}
                 />
                 <div>

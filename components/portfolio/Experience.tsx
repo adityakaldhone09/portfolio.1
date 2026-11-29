@@ -16,10 +16,10 @@ const stagger = {
 };
 
 const TYPE_META = {
-  work: { icon: Briefcase, color: "var(--electric-blue)", label: "Work" },
-  achievement: { icon: Trophy, color: "var(--cyber-cyan)", label: "Achievement" },
-  certification: { icon: Award, color: "#a78bfa", label: "Certification" },
-  project: { icon: Code2, color: "var(--electric-blue)", label: "Project" },
+  work: { icon: Briefcase, color: "var(--violet)", label: "Work" },
+  achievement: { icon: Trophy, color: "var(--violet)", label: "Achievement" },
+  certification: { icon: Award, color: "var(--violet)", label: "Certification" },
+  project: { icon: Code2, color: "var(--violet)", label: "Project" },
 };
 
 export default function Experience() {
@@ -34,12 +34,8 @@ export default function Experience() {
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
         >
-          <motion.p variants={fadeUp} className="section-label">
-            04. Experience
-          </motion.p>
-
           <motion.h2 variants={fadeUp} className="section-heading">
-            Journey So Far
+            Experience & milestones
           </motion.h2>
 
           <motion.p
@@ -74,7 +70,6 @@ export default function Experience() {
                     className="absolute -left-[0.65rem] top-5 w-3 h-3 rounded-full flex-shrink-0"
                     style={{
                       background: meta.color,
-                      boxShadow: `0 0 10px ${meta.color}`,
                     }}
                     aria-hidden="true"
                   />
@@ -85,7 +80,7 @@ export default function Experience() {
                       <div className="flex items-center gap-3">
                         <div
                           className="w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0"
-                          style={{ background: "var(--surface-3)", border: `1px solid ${meta.color}30` }}
+                          style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }}
                         >
                           <Icon size={15} style={{ color: meta.color }} />
                         </div>
@@ -117,8 +112,8 @@ export default function Experience() {
                           className="text-xs font-mono px-2 py-0.5 rounded"
                           style={{
                             color: meta.color,
-                            border: `1px solid ${meta.color}40`,
-                            background: `${meta.color}10`,
+                            border: "1px solid var(--border-medium)",
+                            background: "var(--surface-3)",
                           }}
                         >
                           {meta.label}

@@ -4,16 +4,6 @@ import { useState, useRef } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { skills } from "@/config/portfolio";
 
-const CATEGORY_ICONS: Record<string, string> = {
-  "Programming Languages": "{ }",
-  "Frontend Development": "⬡",
-  "Backend Development": "⬢",
-  "Databases": "⌗",
-  "Cybersecurity": "⚿",
-  "Developer Tools": "⚙",
-  "Other Technologies": "◈",
-};
-
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
@@ -45,12 +35,8 @@ export default function Skills() {
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
         >
-          <motion.p variants={fadeUp} className="section-label">
-            02. Technical Skills
-          </motion.p>
-
           <motion.h2 variants={fadeUp} className="section-heading">
-            What I Work With
+            Tools of the trade
           </motion.h2>
 
           <motion.p
@@ -80,16 +66,8 @@ export default function Skills() {
                   background: active === cat ? "var(--surface-3)" : "transparent",
                   color: active === cat ? "var(--electric-blue)" : "var(--text-muted)",
                   border: `1px solid ${active === cat ? "var(--border-medium)" : "var(--border-subtle)"}`,
-                  boxShadow: active === cat ? "var(--glow-blue)" : "none",
                 }}
               >
-                <span
-                  className="font-mono text-xs"
-                  aria-hidden="true"
-                  style={{ color: active === cat ? "var(--electric-blue)" : "var(--text-muted)" }}
-                >
-                  {CATEGORY_ICONS[cat] ?? "·"}
-                </span>
                 {cat}
               </button>
             ))}
@@ -119,36 +97,6 @@ export default function Skills() {
             </AnimatePresence>
           </div>
 
-          {/* Summary row */}
-          <motion.div
-            variants={fadeUp}
-            className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4"
-          >
-            {[
-              { label: "Categories", value: categories.length.toString() },
-              {
-                label: "Total Technologies",
-                value: `${Object.values(skills).flat().length}+`,
-              },
-              { label: "Primary Stack", value: "React · Next.js" },
-              { label: "Specialization", value: "Full-Stack + Security" },
-            ].map(({ label, value }) => (
-              <div
-                key={label}
-                className="card-dark p-4 text-center"
-              >
-                <p
-                  className="text-lg font-bold"
-                  style={{ color: "var(--electric-blue)", fontFamily: "var(--font-display)" }}
-                >
-                  {value}
-                </p>
-                <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
-                  {label}
-                </p>
-              </div>
-            ))}
-          </motion.div>
         </motion.div>
       </div>
     </section>
