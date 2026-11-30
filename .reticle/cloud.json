@@ -1,0 +1,15 @@
+{
+  "projectId": "hyperspace-portfolio-ca210b20",
+  "projectName": "hyperspace-portfolio",
+  "orgId": "org_b54f6a456bea446fbffeb36d1277b7d7",
+  "url": "https://app.reticle.sh",
+  "dashboardUrl": "https://app.reticle.sh/overview?project=hyperspace-portfolio-ca210b20",
+  "repo": "7e9791564acd223c",
+  "workspace": "Aditya Kaldhone's workspace",
+  "sync": {
+    "runs": true,
+    "memory": true,
+    "flows": true
+  },
+  "verify": "local"
+}

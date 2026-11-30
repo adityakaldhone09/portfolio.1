@@ -1,0 +1,18 @@
+{
+  "intents": {
+    "portfolio-skills-tech-carousel": {
+      "declaredAt": 1796032433577,
+      "id": "portfolio-skills-tech-carousel",
+      "state": "declared",
+      "statement": "The Skills section lets visitors explore the personal technology stack in three rotating columns, while reduced-motion users see the full stack without movement.",
+      "status": "proposed",
+      "subject": "home",
+      "surface": {
+        "route": "/"
+      },
+      "updatedAt": 1796032433578
+    }
+  },
+  "subject": "home",
+  "version": 1
+}

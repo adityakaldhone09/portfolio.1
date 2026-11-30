@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "name": "drive-portfolio-skills-tech-carousel",
+  "projectId": "hyperspace-portfolio-ca210b20",
+  "createdAt": 1796033054628,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Skills",
+        "within": [
+          "navigation"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "route",
+            "contains": "#skills"
+          },
+          {
+            "kind": "text",
+            "contains": "The Technologies Behind My Work"
+          }
+        ]
+      },
+      "timeoutMs": 5000,
+      "page": "/",
+      "endPage": "/#skills"
+    }
+  ],
+  "startPath": "/",
+  "intent": "portfolio-skills-tech-carousel",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/#skills"
+    }
+  ],
+  "author": {
+    "agent": "vscode-agent-host",
+    "person": "adityaworks147@gmail.com"
+  },
+  "intentId": "flow:drive-portfolio-skills-tech-carousel"
+}

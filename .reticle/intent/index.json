@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "flow:drive-portfolio-skills-tech-carousel",
+      "statement": "portfolio-skills-tech-carousel",
+      "status": "proposed",
+      "subject": "drive-portfolio-skills-tech-carousel"
+    },
+    {
+      "id": "portfolio-skills-tech-carousel",
+      "statement": "The Skills section lets visitors explore the personal technology stack…",
+      "status": "proposed",
+      "subject": "home"
+    }
+  ],
+  "version": 1
+}
