@@ -2,18 +2,13 @@ import type { Metadata } from "next";
 import { Figtree, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const sans = Figtree({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
+// Free stand-ins for Allo (sans) and Signifier (serif). Swap for your own licensed fonts later.
+const sans = Figtree({ subsets: ["latin"], variable: "--font-sans" });
+const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif" });
 
 export const metadata: Metadata = {
-  title: "Aditya K — Developer, CSE Student & Cybersecurity Enthusiast",
-  description:
-    "The portfolio of Aditya K: computer science engineering student exploring cybersecurity, AI, and end-to-end product development.",
-  openGraph: {
-    title: "Aditya K — Portfolio",
-    description: "Cybersecurity, AI, and product engineering.",
-    type: "website",
-  },
+  title: "Aditya Kaldhone",
+  description: "Aditya Kaldhone - Computer Science Engineering student focused on AI engineering, full-stack development, and cybersecurity.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
