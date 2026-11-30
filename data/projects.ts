@@ -1,66 +1,88 @@
-// This single project catalogue drives the hero tunnel, project index, and
-// dynamic project-detail routes. Keep summaries factual and expand case studies
-// only when you have the real project details ready.
+// Project information is drawn from the supplied resume and GitHub profile README.
 export type Project = {
   slug: string;
   title: string;
-  blurb: string;
+  repo?: string;
+  href: string;
+  linkLabel: string;
   category: string;
+  summary: string;
+  highlights: string[];
   stack: string[];
   color: string;
   ink: string;
-  status?: "featured" | "prototype" | "experiment";
 };
+
+const GH = "https://github.com/adityakaldhone09";
+const REPOSITORIES = `${GH}?tab=repositories`;
 
 export const projects: Project[] = [
   {
-    slug: "pragyan-ai",
+    slug: "pragyan",
     title: "Pragyan AI",
-    blurb: "An AI-powered career-tech platform, developed as an end-to-end product.",
-    category: "AI · Career technology",
-    stack: ["Next.js", "Python", "LLM applications"],
-    color: "#5b4fc7",
-    ink: "#f7f6f2",
-    status: "featured",
+    repo: "Pragyan",
+    href: `${GH}/Pragyan`,
+    linkLabel: "View GitHub repository",
+    category: "AI · Career guidance",
+    summary:
+      "AI-powered career guidance and skill development platform with an assessment engine designed to tailor tests and educational guidance.",
+    highlights: [
+      "Developed an assessment engine that uses adaptive logic to tailor tests.",
+      "Orchestrated automated query synthesis and response analysis using AI models.",
+      "Generated customized educational guidance; the GitHub profile also identifies career recommendation, assessment, and embeddings as project focus areas.",
+    ],
+    stack: ["AI models", "Adaptive assessment", "Embeddings"],
+    color: "#000080",
+    ink: "#FFFAFA",
   },
   {
-    slug: "orbital-api-gateway",
-    title: "Orbital API Gateway",
-    blurb: "A backend systems project built around Node.js, Redis, and Docker.",
-    category: "Backend systems",
-    stack: ["Node.js", "Redis", "Docker"],
-    color: "#cdd9d1",
-    ink: "#1f2a25",
-    status: "prototype",
+    slug: "shikshasetu",
+    title: "ShikshaSetu",
+    href: REPOSITORIES,
+    linkLabel: "Browse GitHub repositories",
+    category: "AI · Learning intelligence",
+    summary:
+      "AI-powered competency and learning intelligence platform. Contributed to backend development and the RAG pipeline using FastAPI and Python.",
+    highlights: [
+      "Led backend development and contributed to RAG pipeline implementation.",
+      "Worked on performance optimization and critical bug fixing.",
+      "Integrated document processing, semantic retrieval, AI-based question generation, and quiz workflows using FastAPI and Python.",
+    ],
+    stack: ["FastAPI", "Python", "RAG", "Semantic retrieval"],
+    color: "#6D8196",
+    ink: "#0c1230",
   },
   {
-    slug: "devcollab",
-    title: "DevCollab",
-    blurb: "A developer-collaboration project exploring real-time communication.",
-    category: "Developer tools",
-    stack: ["Next.js", "WebRTC", "Node.js"],
-    color: "#dcd8ea",
-    ink: "#25223a",
-    status: "prototype",
+    slug: "alphanexus",
+    title: "AlphaNexus",
+    href: REPOSITORIES,
+    linkLabel: "Browse GitHub repositories",
+    category: "Financial AI · Hybrid RAG",
+    summary:
+      "Financial AI project focused on hybrid retrieval using BM25 keyword search, pgvector semantic search, and reciprocal rank fusion (RRF).",
+    highlights: [
+      "Combines BM25 keyword search with pgvector semantic retrieval.",
+      "Uses reciprocal rank fusion (RRF) to merge retrieval results.",
+    ],
+    stack: ["Financial AI", "BM25", "pgvector", "RRF", "Hybrid RAG"],
+    color: "#ADD8E6",
+    ink: "#0c1230",
   },
   {
-    slug: "cybersec-dashboard",
-    title: "CyberSec Dashboard",
-    blurb: "A security-focused dashboard project with a real-time web stack.",
-    category: "Cybersecurity",
-    stack: ["Next.js", "TypeScript", "WebSockets"],
-    color: "#e7e4dd",
-    ink: "#22211e",
-    status: "prototype",
-  },
-  {
-    slug: "neural-text-studio",
-    title: "Neural Text Studio",
-    blurb: "An NLP-focused text project built around Python experiments.",
-    category: "AI · NLP",
-    stack: ["Python", "NLP"],
-    color: "#2a2d2c",
-    ink: "#f1efe9",
-    status: "experiment",
+    slug: "shriram-automobiles",
+    title: "Shriram Automobiles",
+    repo: "shriramautomobiles",
+    href: `${GH}/shriramautomobiles`,
+    linkLabel: "View GitHub repository",
+    category: "Full stack · Automotive",
+    summary:
+      "Full-stack automotive platform with a focus on service management workflows.",
+    highlights: [
+      "Full-stack automotive platform.",
+      "Includes service management workflows.",
+    ],
+    stack: ["Full-stack development", "Automotive platform", "Service management"],
+    color: "#E4EEF2",
+    ink: "#0c1230",
   },
 ];
