@@ -1,10 +1,19 @@
 import Link from "next/link";
 import Header from "@/components/Header";
-import PortfolioExperience from "@/components/PortfolioExperience";
+import Tunnel from "@/components/Tunnel";
+import ProjectList from "@/components/ProjectList";
 import TechStackShowcase from "@/components/tech-stack-showcase";
 import { projects } from "@/data/projects";
-import { about, education, experience, links, profile, skills } from "@/data/site";
-import { GradientHeading } from "@/components/ui/gradient-heading";
+import {
+  about,
+  certifications,
+  contributions,
+  education,
+  links,
+  location,
+  objective,
+  skills,
+} from "@/data/site";
 
 export default function Home() {
   return (
@@ -12,36 +21,53 @@ export default function Home() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Header />
       <main id="main-content">
-        <PortfolioExperience projects={projects} />
-
-        <section id="about" className="section about-section">
-          <div className="wrap narrow">
-            <div className="section-kicker">A LITTLE CONTEXT</div>
-            <h2>About me<span className="dot">.</span></h2>
-            {about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            <p className="about-note">{profile.detail}</p>
+        <section id="home" className="hero">
+          <div className="hero-stage">
+            <Tunnel />
+            <div className="hero-copy">
+              <p className="hero-kicker">AI ENGINEERING · FULL-STACK DEVELOPMENT · CYBERSECURITY</p>
+              <h1>Aditya<span className="dot">.</span></h1>
+              <p className="lede">
+                Computer Science Engineering student building AI-powered products,
+                full-stack applications, and intelligent systems.
+              </p>
+            </div>
+            <div className="hero-bottom">
+              <p className="scroll-hint">Scroll to explore the work ↓</p>
+              <ul className="hero-list" aria-label="Featured projects">
+                {projects.map((project) => (
+                  <li key={project.slug}>
+                    <Link href={`/projects/${project.slug}`}>
+                      {project.title}<span aria-hidden="true">↗</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
-        <section id="skills" className="section alt skills-section">
-          <div className="wrap">
-            <div className="section-heading">
-              <div>
-                <div className="section-kicker">TOOLS & INTERESTS</div>
-                <GradientHeading>Things I build with<span className="dot">.</span></GradientHeading>
-              </div>
-              <p className="section-intro">
-                A practical toolkit across interfaces, backend systems, AI experiments,
-                and cybersecurity.
-              </p>
+        <section id="about" className="section">
+          <div className="wrap narrow">
+            <p className="eyebrow">A LITTLE ABOUT ME</p>
+            <h2>About</h2>
+            {about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <div className="objective">
+              <h3>Objective</h3>
+              <p>{objective}</p>
             </div>
+          </div>
+        </section>
 
+        <section id="skills" className="section alt">
+          <div className="wrap">
+            <p className="eyebrow">TOOLS & AREAS OF INTEREST</p>
+            <h2>Skills</h2>
             <div className="skills-layout">
               <div className="skill-grid">
                 {skills.map((group) => (
-                  <div className="skill-group" key={group.group}>
+                  <div key={group.group}>
                     <h3>{group.group}</h3>
-                    <p>{group.note}</p>
                     <ul className="chips">
                       {group.items.map((item) => <li key={item} className="chip">{item}</li>)}
                     </ul>
@@ -53,114 +79,89 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="projects" className="section projects-section">
+        <section id="projects" className="section">
           <div className="wrap">
-            <div className="section-heading">
-              <div>
-                <div className="section-kicker">SELECTED WORK</div>
-                <h2>Projects<span className="dot">.</span></h2>
-              </div>
-              <p className="section-intro">
-                A selection of products, experiments, and engineering work. Open a project
-                to see its current overview and technology stack.
-              </p>
-            </div>
+            <p className="eyebrow">SELECTED WORK</p>
+            <h2>Projects</h2>
+            <ProjectList />
+          </div>
+        </section>
 
-            <ul className="rows">
-              {projects.map((project, index) => (
-                <li key={project.slug} className="row">
-                  <span className="row-index">0{index + 1}</span>
-                  <div className="row-main">
-                    <h3><Link href={`/projects/${project.slug}`}>{project.title}</Link></h3>
-                    <p>{project.blurb}</p>
-                    <span className="project-category">{project.category}</span>
-                  </div>
-                  <ul className="chips row-stack">
-                    {project.stack.map((technology) => (
-                      <li key={technology} className="chip">{technology}</li>
-                    ))}
-                  </ul>
-                  <Link className="row-arrow" href={`/projects/${project.slug}`} aria-label={`View ${project.title}`}>
-                    ↗
-                  </Link>
+        <section id="contributions" className="section alt">
+          <div className="wrap narrow">
+            <p className="eyebrow">BUILDING & CONTRIBUTING</p>
+            <h2>Project contributions</h2>
+            <ul className="timeline">
+              {contributions.map((item) => (
+                <li key={item.label}>
+                  <span className="years">{item.label}</span>
+                  <div><h3>{item.title}</h3><p>{item.description}</p></div>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section id="experience" className="section alt experience-section">
-          <div className="wrap">
-            <div className="section-heading">
-              <div>
-                <div className="section-kicker">THE PATH SO FAR</div>
-                <h2>Experience & education<span className="dot">.</span></h2>
-              </div>
-              <p className="section-intro">
-                The academic foundation and independent product work shaping my current focus.
-              </p>
-            </div>
-
-            <div className="timeline-columns">
-              <div>
-                <h3 className="timeline-heading">Education</h3>
-                <ul className="timeline">
-                  {education.map((item) => (
-                    <li key={item.title}>
-                      <span className="years">{item.years}</span>
-                      <div><h4>{item.title}</h4><p>{item.where}</p></div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="timeline-heading">Building</h3>
-                <ul className="timeline">
-                  {experience.map((item) => (
-                    <li key={item.title}>
-                      <span className="years">{item.years}</span>
-                      <div><h4>{item.title}</h4><p>{item.where}</p></div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+        <section id="education" className="section">
+          <div className="wrap narrow">
+            <p className="eyebrow">ACADEMIC BACKGROUND</p>
+            <h2>Education</h2>
+            <ul className="timeline">
+              {education.map((item) => (
+                <li key={item.qualification}>
+                  <span className="years">{item.period}</span>
+                  <div>
+                    <h3>{item.qualification}</h3>
+                    <p>{item.institution}</p>
+                    <p className="result">{item.result}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        <section id="contact" className="section contact-section">
+        <section id="certifications" className="section alt">
           <div className="wrap narrow">
-            <div className="section-kicker">LET&apos;S CONNECT</div>
-            <h2 className="big">Have something interesting in mind<span className="dot">?</span></h2>
+            <p className="eyebrow">CONTINUOUS LEARNING</p>
+            <h2>Certification</h2>
+            {certifications.map((certificate) => (
+              <article className="certificate" key={certificate.name}>
+                <h3>{certificate.name}</h3>
+                <p className="issuer">{certificate.issuer}</p>
+                <p>{certificate.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="section contact">
+          <div className="wrap narrow">
+            <p className="eyebrow">LET&apos;S CONNECT</p>
+            <h2 className="big">Get in touch</h2>
             <p>
-              I&apos;m open to conversations around engineering, cybersecurity, AI products,
-              learning opportunities, and collaboration.
+              For conversations about AI engineering, full-stack development,
+              cybersecurity, collaborations, or opportunities, reach out.
             </p>
             <ul className="link-rows">
               {links.map((link) => (
                 <li key={link.label}>
-                  {link.href ? (
-                    <a href={link.href} target="_blank" rel="noreferrer">
-                      <h3>{link.label}<span aria-hidden="true">↗</span></h3>
-                      <p>{link.note}</p>
-                    </a>
-                  ) : (
-                    <div className="contact-link-pending">
-                      <h3>{link.label}<span aria-hidden="true">↗</span></h3>
-                      <p>{link.note}</p>
-                    </div>
-                  )}
+                  <a
+                    href={link.href}
+                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                    rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+                    download={"download" in link ? true : undefined}
+                  >
+                    <h3>{link.label}<span aria-hidden="true">↗</span></h3>
+                    <p>{link.note}</p>
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
         </section>
       </main>
-      <footer className="site-footer">
-        <span>{profile.location}</span>
-        <span>{profile.name} · 2026</span>
-        <a href="#home">Back to top ↑</a>
-      </footer>
+      <footer className="site-footer"><span>{location}</span><span>Aditya Kaldhone · {new Date().getFullYear()}</span></footer>
     </>
   );
 }
