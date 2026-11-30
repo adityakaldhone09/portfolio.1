@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 export interface Logo {
   name: string;
   id: number | string;
-  img: React.ComponentType<SVGProps<SVGSVGElement>>;
+  img?: React.ComponentType<SVGProps<SVGSVGElement>>;
 }
 
 interface LogoColumnProps {
@@ -35,7 +35,7 @@ export const LogoColumn = React.memo(function LogoColumn({
   const [currentIndex, setCurrentIndex] = useState(index % Math.max(logos.length, 1));
   const reduceMotion = useReducedMotion();
   const currentLogo = logos[currentIndex];
-  const CurrentLogo = useMemo(() => currentLogo?.img, [currentLogo]);
+  const CurrentLogo = currentLogo?.img;
 
   useEffect(() => {
     if (reduceMotion || logos.length < 2) return;
@@ -47,14 +47,14 @@ export const LogoColumn = React.memo(function LogoColumn({
     return () => window.clearInterval(timer);
   }, [cycleInterval, index, logos.length, reduceMotion]);
 
-  if (!currentLogo || !CurrentLogo) return null;
+  if (!currentLogo) return null;
 
   return (
     <motion.div
       className="tech-logo-slot"
       role="group"
       aria-label={`${currentLogo.name} technology mark`}
-      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: reduceMotion ? 0 : index * 0.08, duration: 0.45, ease: "easeOut" }}
     >
@@ -62,18 +62,16 @@ export const LogoColumn = React.memo(function LogoColumn({
         <motion.div
           key={currentLogo.id}
           className="tech-logo-content"
-          initial={reduceMotion ? false : { y: "18%", opacity: 0, filter: "blur(7px)" }}
-          animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
-          exit={reduceMotion ? undefined : { y: "-16%", opacity: 0, filter: "blur(6px)" }}
-          transition={{
-            type: "spring",
-            stiffness: 280,
-            damping: 24,
-            mass: 0.8,
-            duration: 0.42,
-          }}
+          initial={{ y: "18%", opacity: 0 }}
+          animate={{ y: "0%", opacity: 1 }}
+          exit={reduceMotion ? undefined : { y: "-16%", opacity: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.36, ease: "easeOut" }}
         >
-          <CurrentLogo className="tech-logo-mark" aria-hidden="true" focusable="false" />
+          {CurrentLogo ? (
+            <CurrentLogo className="tech-logo-mark" aria-hidden="true" focusable="false" />
+          ) : (
+            <span className="tech-logo-wordmark" aria-hidden="true">{currentLogo.name}</span>
+          )}
           <span className="tech-logo-name">{currentLogo.name}</span>
         </motion.div>
       </AnimatePresence>
@@ -99,19 +97,43 @@ export function LogoCarousel({
   if (logos.length === 0) return null;
 
   return (
-    <div
-      className={cn("grid gap-3", className)}
-      style={{ gridTemplateColumns: `repeat(${logoSets.length}, minmax(0, 1fr))` }}
-      aria-label="Technologies used in my projects"
-    >
-      {logoSets.map((column, index) => (
-        <LogoColumn
-          key={`tech-column-${index}`}
-          logos={column}
-          index={index}
-          cycleInterval={cycleInterval}
-        />
-      ))}
-    </div>
+    <>
+      <ul className="sr-only" aria-label="Technology stack">
+        {logos.map((logo) => <li key={logo.id}>{logo.name}</li>)}
+      </ul>
+      <div
+        className={cn("grid gap-3 tech-logo-animated", className)}
+        style={{ gridTemplateColumns: `repeat(${logoSets.length}, minmax(0, 1fr))` }}
+        aria-hidden="true"
+      >
+        {logoSets.map((column, index) => (
+          <LogoColumn
+            key={`tech-column-${index}`}
+            logos={column}
+            index={index}
+            cycleInterval={cycleInterval}
+          />
+        ))}
+      </div>
+      <div
+        className={cn("tech-logo-static-grid", className)}
+        style={{
+          "--tech-columns": safeColumnCount,
+          "--tech-columns-mobile": Math.min(safeColumnCount, 2),
+        } as React.CSSProperties}
+        aria-hidden="true"
+      >
+        {logos.map((logo) => (
+          <div className="tech-logo-static" key={logo.id}>
+            {logo.img ? (
+              <logo.img className="tech-logo-mark" focusable="false" />
+            ) : (
+              <span className="tech-logo-wordmark">{logo.name}</span>
+            )}
+            <span className="tech-logo-name">{logo.name}</span>
+          </div>
+        ))}
+      </div>
+    </>
   );
 }

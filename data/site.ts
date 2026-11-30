@@ -18,6 +18,27 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Cybersecurity topics", items: ["Network Security", "Web Security", "Threat Intelligence"] },
 ];
 
+export const technologyStack = [
+  "Python",
+  "React",
+  "Next.js",
+  "Node.js",
+  "TypeScript",
+  "FastAPI",
+  "PyTorch",
+  "TensorFlow",
+  "NLP",
+  "LLMs",
+  "PostgreSQL",
+  "pgvector",
+  "MongoDB",
+  "Redis",
+  "Docker",
+  "Git",
+  "GitHub",
+  "Ollama",
+] as const;
+
 // These are project contributions, not employment roles.
 export const contributions = [
   {
