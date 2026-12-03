@@ -1,38 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 
-const ids = ["home", "about", "skills", "projects", "contributions", "education", "certifications", "contact"];
-const labels: Record<string, string> = {
-  home: "Home",
-  about: "About",
-  skills: "Skills",
-  projects: "Projects",
-  contributions: "Contributions",
-  education: "Education",
-  certifications: "Certification",
-  contact: "Contact",
-};
+const ids = ["about", "projects", "skills", "education", "contact"];
 
 export default function Header() {
   const [active, setActive] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeMenu = () => {
+    setMenuOpen(false);
+    toggleRef.current?.focus();
+  };
 
   useEffect(() => {
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter((element): element is HTMLElement => element !== null);
     const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      },
-      { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.15, 0.35, 0.6] },
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-40% 0px -55% 0px" },
     );
-    elements.forEach((element) => io.observe(element));
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
     return () => io.disconnect();
   }, []);
 
@@ -40,6 +30,7 @@ export default function Header() {
     <header className="site-header">
       <a href="#home" aria-label="Aditya Kaldhone, home"><Logo /></a>
       <button
+        ref={toggleRef}
         className="mobile-nav-toggle"
         type="button"
         aria-expanded={menuOpen}
@@ -48,19 +39,19 @@ export default function Header() {
       >
         {menuOpen ? "Close" : "Menu"}
       </button>
-      <nav id="primary-navigation" className={menuOpen ? "is-open" : ""} aria-label="Primary">
+      <nav id="primary-navigation" className={menuOpen ? "is-open" : ""} aria-label="Primary" onKeyDown={(event) => event.key === "Escape" && closeMenu()}>
         {ids.map((id) => (
           <a
             key={id}
             href={`#${id}`}
-            aria-current={active === id ? "true" : undefined}
-            onClick={() => setMenuOpen(false)}
+            aria-current={active === id ? "location" : undefined}
+            onClick={closeMenu}
           >
-            {labels[id]}
+            {id[0].toUpperCase() + id.slice(1)}
           </a>
         ))}
       </nav>
-      <a className="btn btn-primary" href="#contact">Get in touch</a>
+      <a className="header-resume btn btn-primary" href="/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
     </header>
   );
 }

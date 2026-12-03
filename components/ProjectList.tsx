@@ -1,55 +1,29 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projects";
 
-// Hover list with a cursor-following preview (ported from the shadcn "project-showcase" component to plain CSS).
 export default function ProjectList() {
-  const [on, setOn] = useState<number | null>(null);
-  const card = useRef<HTMLDivElement>(null);
-  const target = useRef({ x: 0, y: 0 });
-  const pos = useRef({ x: 0, y: 0 });
-
-  useEffect(() => {
-    let raf = 0;
-    const loop = () => {
-      pos.current.x += (target.current.x - pos.current.x) * 0.15;
-      pos.current.y += (target.current.y - pos.current.y) * 0.15;
-      if (card.current) card.current.style.transform = `translate3d(${pos.current.x + 20}px, ${pos.current.y - 100}px, 0)`;
-      raf = requestAnimationFrame(loop);
-    };
-    loop();
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
   return (
-    <>
-      <ul className="plist" onPointerMove={(e) => { target.current = { x: e.clientX, y: e.clientY }; }}>
-        {projects.map((p, i) => (
-          <li key={p.slug}>
-            <Link href={`/projects/${p.slug}`} data-on={on === i} onMouseEnter={() => setOn(i)} onMouseLeave={() => setOn(null)} onFocus={() => setOn(i)} onBlur={() => setOn(null)}>
-              <span className="hl" />
-              <span className="in">
-                <span>
-                  <h3><span className="u">{p.title}</span><span className="arrow" aria-hidden="true">↗</span></h3>
-                  <p>{p.summary}</p>
-                </span>
-                <span className="cat">{p.category}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <div ref={card} className="preview" data-on={on !== null} aria-hidden="true">
-        {projects.map((p, i) => (
-          <div key={p.slug} className="layer" data-on={on === i} style={{ background: p.color, color: p.ink }}>
-            <small>{p.category}</small>
-            <strong>{p.title}</strong>
-            <small>{p.stack.join(" / ")}</small>
+    <div className="project-grid">
+      {projects.map((project, index) => (
+        <article className={`project-card project-card-${index + 1}`} key={project.slug}>
+          <div className="project-art" style={{ "--project-color": project.color, "--project-ink": project.ink } as CSSProperties} aria-hidden="true">
+            <span className="project-art-index">{String(index + 1).padStart(2, "0")}</span>
+            <span className="project-art-orbit orbit-a" /><span className="project-art-orbit orbit-b" />
+            <strong>{project.title}</strong><small>{project.category}</small>
           </div>
-        ))}
-      </div>
-    </>
+          <div className="project-card-copy">
+            <div className="project-card-top"><span>{project.category}</span><Link href={`/projects/${project.slug}`} aria-label={`Read about ${project.title}`}><ArrowUpRight size={18} aria-hidden="true" /></Link></div>
+            <h3><Link href={`/projects/${project.slug}`}>{project.title}</Link></h3>
+            {project.role && <p className="project-role">{project.role}</p>}
+            <p>{project.summary}</p>
+            {project.highlights.length > 0 && <ul className="project-highlights">{project.highlights.slice(0, 3).map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>}
+            <ul className="chips">{project.stack.map((technology) => <li className="chip" key={technology}>{technology}</li>)}</ul>
+            {project.href && <a className="project-repo" href={project.href} target="_blank" rel="noreferrer">GitHub repository <ArrowUpRight size={14} aria-hidden="true" /></a>}
+          </div>
+        </article>
+      ))}
+    </div>
   );
 }
