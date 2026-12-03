@@ -1,106 +1,84 @@
-# Hyperspace Portfolio
+# Aditya Kaldhone — Portfolio
 
-A cinematic personal developer portfolio featuring a real-time 3D hyperspace tunnel intro built with Next.js, Three.js, React Three Fiber, GSAP, and Framer Motion.
+A personal engineering portfolio exploring two complementary ways to present technical work: an interactive **3D spatial Journey** (`/`) and a structured **Classic editorial view** (`/classic`), backed by dedicated project case-study pages (`/projects/[slug]`).
 
-## Experience
+---
 
-**Hyperspace Intro** — a full-screen WebGL tunnel that plays when the site loads. The camera accelerates through a star field, light streaks form, a glowing portal appears, and a cinematic flash reveals the portfolio underneath.
+## Intent of the Work
 
-**Portfolio** — a dark, futuristic personal site with sections for Hero, About, Skills, Projects, Experience, and Contact.
+Most developer portfolios force a choice between visual personality and fast, scannable substance. This project intentionally pairs both:
 
-## Stack
+1. **Spatial Narrative (`/` — Journey & Tunnel)**
+   - Uses real-time WebGL (`Three.js` + `React Three Fiber`) and smooth scroll choreography (`Lenis` + `GSAP`) to frame the portfolio as a continuous traversal through space rather than a stack of generic cards.
+   - The 3D scene (`components/Journey.tsx`, `components/Tunnel.tsx`, `lib/journeyScene.ts`) is designed to feel atmospheric without obscuring content or navigation.
 
-| Technology | Purpose |
-|---|---|
-| Next.js 15 (App Router) | Framework |
-| React 19 + TypeScript | UI layer |
-| Three.js + React Three Fiber | Real-time 3D WebGL |
-| @react-three/drei | 3D helpers |
-| GSAP | Cinematic timeline animations |
-| Framer Motion | UI entrance animations |
-| Tailwind CSS | Utility styling |
-| Lucide React | Icons |
+2. **Editorial Clarity (`/classic` — Classic Portfolio)**
+   - Provides an immediate, high-contrast reading experience for visitors who prefer direct scanning—covering background, core technology stack, featured projects, engineering contributions, education, and contact links.
+   - Mirrors the same underlying data so both experiences stay consistent without duplicating content.
 
-## Getting Started
+3. **Content-First Separation**
+   - All biographical details, skills, experience, and project metadata live in `data/site.ts` and `data/projects.ts`, keeping copy and case studies decoupled from rendering components.
+
+---
+
+## Featured Work
+
+The portfolio highlights applied AI engineering, retrieval systems, and full-stack product work:
+
+- **Pragyan** (`/projects/pragyan`) — *AI · Career guidance*: Adaptive assessment engine with automated query synthesis, response analysis, and tailored educational guidance.
+- **AlphaNexus** (`/projects/alphanexus`) — *Financial AI · Retrieval*: Financial AI and retrieval-focused system.
+- **ShikshaSetu** (`/projects/shikshasetu`) — *AI · Learning intelligence*: FastAPI and Python backend with a RAG pipeline, document processing, semantic retrieval, and AI-based quiz generation.
+- **Shriram Automobiles** (`/projects/shriram-automobiles`) — *Full stack*: Full-stack web application.
+
+---
+
+## Architecture Overview
+
+```text
+app/
+  page.tsx                 — Root entry rendering the 3D Journey experience
+  classic/page.tsx         — Classic editorial portfolio route
+  projects/[slug]/page.tsx — Individual project detail pages
+  layout.tsx               — Root layout, fonts, metadata
+  globals.css              — Global styles and design tokens
+
+components/
+  Journey.tsx              — 3D Journey experience wrapper and scroll orchestration
+  Tunnel.tsx               — WebGL tunnel / spatial scene components
+  ClassicPortfolio.tsx     — Classic editorial portfolio layout
+  Header.tsx               — Shared navigation and mode switching
+  ProjectList.tsx          — Project index and links
+  TechStack.tsx            — Technology stack presentation
+  TechStackShowcase.tsx    — Interactive stack showcase
+  portfolio/               — HeroComposition, About, Skills, Projects, Experience, Contact
+
+data/
+  site.ts                  — Bio, skills, contributions, education, certifications, links
+  projects.ts              — Project catalog and case-study metadata
+
+lib/
+  journeyScene.ts          — 3D scene configuration and math helpers
+  webgl.ts                 — WebGL capability and reduced-motion checks
+  utils.ts                 — Shared UI utilities
+```
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript
+- **3D & Motion:** Three.js, React Three Fiber, `@react-three/drei`, GSAP, Framer Motion, Lenis
+- **Styling & Icons:** Tailwind CSS, Lucide React, Simple Icons
+
+---
+
+## Running Locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open `http://localhost:3000` for the 3D Journey view or `http://localhost:3000/classic` for the Classic view.
 
-## Customization
-
-All personal information, skills, projects, and social links live in one file:
-
-```
-config/portfolio.ts
-```
-
-Edit it to update your name, bio, GitHub/LinkedIn URLs, skill categories, project cards, and experience timeline. No component files need touching.
-
-### Hyperspace timing
-
-Adjust `hyperspace.durationMs` in `config/portfolio.ts` to make the intro longer or shorter. `skipable: true` shows a Skip button. `replayable: true` shows a Replay button after the portfolio loads.
-
-### Particle count
-
-The `hyperspace.particleCount` object has `high`, `medium`, and `low` tiers. Device tier is auto-detected at runtime based on CPU core count and user agent.
-
-## Project structure
-
-```
-app/
-  layout.tsx          — fonts, metadata, global CSS
-  page.tsx            — shell: hyperspace intro + portfolio
-  globals.css         — design tokens, base styles
-
-components/
-  hyperspace/
-    HyperspaceIntro   — top-level: WebGL check, reduced-motion, GSAP timeline
-    HyperspaceScene   — R3F Canvas with all 3D children
-    StarField         — GPU-efficient particle star field with shader material
-    Tunnel            — ring particles + light streaks forming the tunnel
-    PortalEffect      — concentric glowing rings at tunnel end
-    CameraController  — per-frame camera position, FOV, and parallax
-
-  portfolio/
-    Portfolio         — wrapper; animates in after intro
-    Hero              — headline, CTA, social links
-    About             — bio, education, interests
-    Skills            — tabbed skill category display
-    Projects          — featured project cards + others list
-    Experience        — timeline of work, achievements, certs
-    Contact           — email CTA, social links, footer
-
-  ui/
-    Navbar            — sticky nav, active section tracking, mobile menu
-    Button            — primary/outline variants
-    Loader            — shown while Three.js bundle loads
-
-config/
-  portfolio.ts        — all personal data (edit this)
-
-lib/
-  webgl.ts            — WebGL availability + reduced-motion detection
-
-types/
-  r3f.d.ts            — React Three Fiber JSX intrinsics
-```
-
-## Performance notes
-
-- Three.js canvas loads only on the client via `next/dynamic` with `ssr: false`
-- `AdaptiveDpr` from drei reduces pixel ratio on slow frames
-- Star field and tunnel use custom GLSL shader materials with additive blending and no depth write — GPU-friendly
-- Particle geometry is built once with `useMemo`; only the position buffer is mutated per frame
-- The portfolio is rendered underneath the intro from the start — no second loading state on transition
-
-## Accessibility
-
-- WebGL unavailable or `prefers-reduced-motion: reduce` → skips directly to the portfolio after a brief pause
-- Skip intro button always visible during the animation
-- All interactive elements have `:focus-visible` outlines
-- `aria-hidden` on decorative 3D canvas and animation overlays
-- Semantic HTML with proper `role`, `aria-label`, and `aria-current` attributes
+Other available scripts: `npm run build`, `npm run lint`, `npm run typecheck`.
