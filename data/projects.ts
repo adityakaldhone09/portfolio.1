@@ -1,88 +1,57 @@
-// Project information is drawn from the supplied resume and GitHub profile README.
+// Source: your GitHub profile README and resume. Edit here; it drives the tunnel, the list and /projects/[slug].
 export type Project = {
   slug: string;
-  title: string;
-  repo?: string;
-  href: string;
-  linkLabel: string;
+  title: string; // GitHub project name
+  repo?: string; // repo name under github.com/adityakaldhone09, when known
+  href?: string;
   category: string;
   summary: string;
+  role?: string;
   highlights: string[];
   stack: string[];
-  color: string;
-  ink: string;
+  color: string; // tunnel tile background (Frozen lake palette)
+  ink: string; // tunnel tile text
 };
 
 const GH = "https://github.com/adityakaldhone09";
-const REPOSITORIES = `${GH}?tab=repositories`;
 
 export const projects: Project[] = [
   {
-    slug: "pragyan",
-    title: "Pragyan AI",
-    repo: "Pragyan",
-    href: `${GH}/Pragyan`,
-    linkLabel: "View GitHub repository",
-    category: "AI · Career guidance",
-    summary:
-      "AI-powered career guidance and skill development platform with an assessment engine designed to tailor tests and educational guidance.",
+    slug: "pragyan", title: "Pragyan", repo: "Pragyan-new", href: `${GH}/Pragyan-new`, category: "AI · Career guidance",
+    summary: "AI-powered career guidance and skill development platform with an adaptive assessment engine.",
+    role: "Product owner and lead engineer · Assessment engine",
     highlights: [
-      "Developed an assessment engine that uses adaptive logic to tailor tests.",
-      "Orchestrated automated query synthesis and response analysis using AI models.",
-      "Generated customized educational guidance; the GitHub profile also identifies career recommendation, assessment, and embeddings as project focus areas.",
+      "Assessment engine that uses adaptive logic to tailor each test.",
+      "Automated query synthesis and response analysis with advanced AI models.",
+      "Customized educational guidance and career recommendations built on embeddings.",
     ],
-    stack: ["AI models", "Adaptive assessment", "Embeddings"],
-    color: "#000080",
-    ink: "#FFFAFA",
+    stack: ["LLMs", "Embeddings", "Adaptive testing"], color: "#000080", ink: "#FFFAFA",
   },
   {
-    slug: "shikshasetu",
-    title: "ShikshaSetu",
-    href: REPOSITORIES,
-    linkLabel: "Browse GitHub repositories",
-    category: "AI · Learning intelligence",
-    summary:
-      "AI-powered competency and learning intelligence platform. Contributed to backend development and the RAG pipeline using FastAPI and Python.",
+    slug: "alphanexus", title: "AlphaNexus", category: "Financial AI · Retrieval",
+    summary: "Retrieves financial information with BM25 keyword search and pgvector semantic search, then merges ranked results with reciprocal rank fusion.",
     highlights: [
-      "Led backend development and contributed to RAG pipeline implementation.",
-      "Worked on performance optimization and critical bug fixing.",
-      "Integrated document processing, semantic retrieval, AI-based question generation, and quiz workflows using FastAPI and Python.",
+      "Hybrid RAG pipeline for financial questions.",
+      "BM25 keyword search combined with pgvector semantic search.",
+      "Results merged with reciprocal rank fusion (RRF).",
     ],
-    stack: ["FastAPI", "Python", "RAG", "Semantic retrieval"],
-    color: "#6D8196",
-    ink: "#0c1230",
+    stack: ["Hybrid RAG", "BM25", "pgvector", "RRF"], color: "#ADD8E6", ink: "#0c1230",
   },
   {
-    slug: "alphanexus",
-    title: "AlphaNexus",
-    href: REPOSITORIES,
-    linkLabel: "Browse GitHub repositories",
-    category: "Financial AI · Hybrid RAG",
-    summary:
-      "Financial AI project focused on hybrid retrieval using BM25 keyword search, pgvector semantic search, and reciprocal rank fusion (RRF).",
+    slug: "shikshasetu", title: "ShikshaSetu", repo: "ShikshaSetu", href: `${GH}/ShikshaSetu`, category: "AI · Learning intelligence",
+    summary: "AI-powered competency and learning intelligence platform. I led backend and contributed to the RAG pipeline.",
+    role: "Backend lead",
     highlights: [
-      "Combines BM25 keyword search with pgvector semantic retrieval.",
-      "Uses reciprocal rank fusion (RRF) to merge retrieval results.",
+      "Led backend development in FastAPI and Python.",
+      "Contributed to the RAG pipeline, performance optimization and critical bug fixes.",
+      "Integrated document processing, semantic retrieval, AI-based question generation and quiz workflows.",
     ],
-    stack: ["Financial AI", "BM25", "pgvector", "RRF", "Hybrid RAG"],
-    color: "#ADD8E6",
-    ink: "#0c1230",
+    stack: ["FastAPI", "Python", "RAG"], color: "#6D8196", ink: "#0c1230",
   },
   {
-    slug: "shriram-automobiles",
-    title: "Shriram Automobiles",
-    repo: "shriramautomobiles",
-    href: `${GH}/shriramautomobiles`,
-    linkLabel: "View GitHub repository",
-    category: "Full stack · Automotive",
-    summary:
-      "Full-stack automotive platform with a focus on service management workflows.",
-    highlights: [
-      "Full-stack automotive platform.",
-      "Includes service management workflows.",
-    ],
-    stack: ["Full-stack development", "Automotive platform", "Service management"],
-    color: "#E4EEF2",
-    ink: "#0c1230",
+    slug: "shriram-automobiles", title: "Shriram Automobiles", category: "Full stack",
+    summary: "Full-stack automotive platform with service management.",
+    highlights: [],
+    stack: ["Full stack"], color: "#E4EEF2", ink: "#0c1230",
   },
 ];
