@@ -1,0 +1,107 @@
+{
+  "version": 2,
+  "name": "drive-compact-orbital-project-gallery",
+  "projectId": "hyperspace-portfolio-ca210b20",
+  "createdAt": 1796134506374,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Portfolio"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "element",
+        "query": {
+          "role": "navigation",
+          "name": "Select a project"
+        }
+      },
+      "timeoutMs": 10000,
+      "page": "/"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Pragyan AI",
+        "within": [
+          "navigation"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "element",
+        "query": {
+          "role": "heading",
+          "name": "Pragyan AI"
+        }
+      },
+      "timeoutMs": 10000,
+      "page": "/"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Next project"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "element",
+        "query": {
+          "role": "heading",
+          "name": "ShikshaSetu"
+        }
+      },
+      "timeoutMs": 10000,
+      "page": "/"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Close project details"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "element",
+        "query": {
+          "role": "heading",
+          "name": "ShikshaSetu"
+        },
+        "absent": true
+      },
+      "timeoutMs": 10000,
+      "page": "/"
+    }
+  ],
+  "startPath": "/",
+  "intent": "compact-orbital-project-gallery",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "author": {
+    "agent": "vscode-agent-host",
+    "person": "adityaworks147@gmail.com"
+  },
+  "intentId": "flow:drive-compact-orbital-project-gallery"
+}

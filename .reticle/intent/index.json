@@ -1,6 +1,12 @@
 {
   "entries": [
     {
+      "id": "flow:drive-compact-orbital-project-gallery",
+      "statement": "compact-orbital-project-gallery",
+      "status": "proposed",
+      "subject": "drive-compact-orbital-project-gallery"
+    },
+    {
       "id": "flow:drive-portfolio-skills-tech-carousel",
       "statement": "portfolio-skills-tech-carousel",
       "status": "proposed",
@@ -11,6 +17,12 @@
       "statement": "The Skills section lets visitors explore the personal technology stack…",
       "status": "proposed",
       "subject": "home"
+    },
+    {
+      "id": "compact-orbital-project-gallery",
+      "statement": "Visitors can select a project in the compact orbital gallery, bring it…",
+      "status": "proposed",
+      "subject": "unsorted"
     }
   ],
   "version": 1
