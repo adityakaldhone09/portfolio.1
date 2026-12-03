@@ -36,3 +36,16 @@ next-env.d.ts
 # Tool-generated review and browser automation artifacts
 .impeccable/
 .playwright-mcp/
+
+# Agent hooks, IDE extensions, and local tooling
+.claude/
+.codex/
+.cursor/
+.factory/
+.gemini/
+.github/hooks/
+.windsurf/
+.reticle/
+.reticle.json
+AGENTS.md
+RETICLE.md
