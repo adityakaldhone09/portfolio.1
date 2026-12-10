@@ -59,7 +59,7 @@
 - **Dependency audit:** `npm audit` — Passed (`found 0 vulnerabilities` after `npm audit fix`).
 - **Static/security checks:** `npx eslint app components data lib next.config.ts` — Passed (exit code 0). Note: `npm run lint` (`next lint`) fails in Next.js 16 because `next lint` was removed.
 - **Re-scan:** Re-ran `npm audit` (0 vulnerabilities) and secret/XSS sink scan across `app/`, `components/`, `data/`, `lib/`, `config/`, `public/`, and `next.config.ts` (no hardcoded secrets, no `.env` files, no `dangerouslySetInnerHTML`/`eval`, all `target="_blank"` links include `rel="noreferrer"` or `rel="noopener noreferrer"`).
-- **Production configuration review:** `app/reticle-dev.tsx` is strictly gated by `process.env.NODE_ENV === 'development'` in `app/layout.tsx` and uses `sourceMapping: false` in `next.config.ts`.
+- **Production configuration review:** the application does not expose development-only tooling in production; security headers are configured in `next.config.ts`.
 
 ## Production Checklist
 - [x] Secrets protected (no `.env` files or hardcoded credentials in source or git history)

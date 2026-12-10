@@ -10,7 +10,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@reticlehq/next": "3.11.1",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "framer-motion": "^11.18.2",
@@ -24,7 +23,6 @@
     "three": "^0.170.0"
   },
   "devDependencies": {
-    "@reticlehq/react": "3.11.1",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

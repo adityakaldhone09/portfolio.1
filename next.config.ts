@@ -1,4 +1,3 @@
-import { withReticle } from '@reticlehq/next';
 import type { NextConfig } from "next";
 
 const securityHeaders = [
@@ -22,4 +21,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withReticle(nextConfig, { sourceMapping: false });
+export default nextConfig;
